@@ -17,9 +17,11 @@ android.permissions = INTERNET
 android.api = 33
 android.minapi = 21
 android.ndk = 25b
-android.build_tools_version = 34.0.0
+android.build_tools_version = 33.0.2
 android.archs = arm64-v8a,armeabi-v7a
 android.accept_sdk_license = True
+android.skip_update = False
+android.gradle_properties = -Xmx2048m -XX:MaxMetaspaceSize=1024m
 
 # 依赖：Kivy + Numpy（插值用）+ openpyxl（真Excel导出，纯Python轮子）。不要 pandas（太大且安卓编译麻烦）
 requirements = python3,kivy,numpy,openpyxl
