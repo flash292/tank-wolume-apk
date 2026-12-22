@@ -1,5 +1,14 @@
-name: Build Android APK
+ - name: Preinstall stable build-tools (workaround 38.0.0rc2 bug)
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK/cmdline-tools/latest" "$SDK/build-tools"
+          yes | $SDK/tools/bin/sdkmanager --sdk_root="$SDK" \
+            "build-tools;33.0.2" "platform-tools" "platforms;android-33" || true
+          yes | sdkmanager --sdk_root="$SDK" \
+            "build-tools;33.0.2" "platform-tools" "platforms;android-33" || true
+          ls "$SDK/build-tools" || true
 
+name: Build Android APK
 on:
   push:
     tags:
