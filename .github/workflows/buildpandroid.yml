@@ -21,7 +21,7 @@ jobs:
             openjdk-17-jdk unzip \
             libncurses5-dev libncursesw5-dev
           python -m pip install --upgrade pip
-          pip install "cython==0.29.36" buildozer
+          pip install "cython==0.29.36" "buildozer==1.4.0"
       - name: Build APK
         run: yes | buildozer -v android debug
       - name: Upload APK
