@@ -32,12 +32,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .buildozer
-          key: buildozer-${{ runner.os }}-ndk25c-py311-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-${{ runner.os }}-ndk25c-p4a2024b-${{ hashFiles('buildozer.spec') }}
 
       - name: Build APK
         run: |
-          grep -E 'android\.(api|minapi|ndk|build_tools_version|python_version)' buildozer.spec
-          export PYTHON_VERSION=3.11
+          grep -E 'android\.|p4a\.branch' buildozer.spec
           yes | buildozer -v android debug
 
       - name: Upload APK
