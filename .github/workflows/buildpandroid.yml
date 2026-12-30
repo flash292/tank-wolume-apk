@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -22,9 +23,24 @@ jobs:
             libncurses5-dev libncursesw5-dev
           python -m pip install --upgrade pip
           pip install "cython==0.29.36" "buildozer==1.4.0"
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
+
+      - name: Cache buildozer
+        uses: actions/cache@v4
+        with:
+          path: .buildozer
+          key: buildozer-${{ runner.os }}-ndk23c-${{ hashFiles('buildozer.spec') }}
+
       - name: Build APK
         run: |
-          rm -rf .buildozer
-          echo "=== spec 关键项 ==="
-          grep -E 'android\.(api|build_tools_version|ndk)' buildozer.spec
+          grep -E 'android\.(api|minapi|build_tools_version|ndk)' buildozer.spec
           yes | buildozer -v android debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tank-volume-apk
+          path: bin/*.apk
