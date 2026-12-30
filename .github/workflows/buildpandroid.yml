@@ -32,31 +32,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .buildozer
-          key: buildozer-${{ runner.os }}-ndk25c-pip24-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-${{ runner.os }}-ndk25c-p4a2024-${{ hashFiles('buildozer.spec') }}
 
       - name: Build APK
         run: |
           grep -E 'android\.(api|minapi|build_tools_version|ndk)' buildozer.spec
-          mkdir -p .buildozer/android/platform
-          if [ ! -d .buildozer/android/platform/python-for-android ]; then
-            git clone --depth=1 https://github.com/kivy/python-for-android.git \
-              .buildozer/android/platform/python-for-android
-          fi
-
-          # p4a 会在自建 venv 里执行 pip install -U pip，
-          # 升级到新版 pip 后删了 capture_logging，导致构建失败。
-          # 把升级命令改成安装固定的旧版 pip 24.0
-          grep -rl "pip install -U pip" \
-            .buildozer/android/platform/python-for-android/pythonforandroid/ | \
-            xargs -r sed -i "s/pip install -U pip/pip install pip==24.0/g"
-
-          grep -rl "'pip', '-U', 'pip'" \
-            .buildozer/android/platform/python-for-android/pythonforandroid/ | \
-            xargs -r sed -i "s/'pip', '-U', 'pip'/'pip', 'install', 'pip==24.0'/g"
-
-          grep -R "pip install pip==24.0" \
-            .buildozer/android/platform/python-for-android/pythonforandroid/ || true
-
           yes | buildozer -v android debug
 
       - name: Upload APK
