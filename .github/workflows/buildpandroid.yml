@@ -32,7 +32,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .buildozer
-          key: buildozer-${{ runner.os }}-ndk23c-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-${{ runner.os }}-ndk25c-${{ hashFiles('buildozer.spec') }}
 
       - name: Build APK
         run: |
