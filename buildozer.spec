@@ -24,7 +24,7 @@ android.skip_update = False
 android.gradle_properties = -Xmx2048m -XX:MaxMetaspaceSize=1024m
 
 # 依赖：Kivy + Numpy（插值用）+ openpyxl（真Excel导出，纯Python轮子）。不要 pandas（太大且安卓编译麻烦）
-requirements = python3,kivy,openpyxl
+requirements = python3,kivy
 
 # 图标/启动图（可选，留默认）
 # icon.filename = %(source.dir)s/icon.png
