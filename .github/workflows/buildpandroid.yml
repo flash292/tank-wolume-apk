@@ -32,11 +32,29 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .buildozer
-          key: buildozer-${{ runner.os }}-ndk25c-p4a2024b-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-${{ runner.os }}-ndk25c-p4a2024pre-${{ hashFiles('buildozer.spec') }}
+
+      - name: Preinstall stable p4a (2024.05.20)
+        run: |
+          mkdir -p .buildozer/android/platform
+          P4A=.buildozer/android/platform/python-for-android
+          if [ ! -d "$P4A/.git" ]; then
+            git clone --depth=1 --branch 2024.05.20 \
+              https://github.com/kivy/python-for-android.git "$P4A"
+          fi
+          # 禁止 p4a 在自建 venv 里升 pip 到新版（新版删了 capture_logging）
+          grep -rl "pip install -U pip" "$P4A/pythonforandroid/" | \
+            xargs -r sed -i "s/pip install -U pip/pip install pip==24.0/g"
+          grep -rl "'pip', '-U', 'pip'" "$P4A/pythonforandroid/" | \
+            xargs -r sed -i "s/'pip', '-U', 'pip'/'pip', 'install', 'pip==24.0'/g"
+          echo "=== p4a branch ==="
+          git -C "$P4A" rev-parse --abbrev-ref HEAD
+          echo "=== pip patch ==="
+          grep -R "pip install pip==24.0" "$P4A/pythonforandroid/" || true
 
       - name: Build APK
         run: |
-          grep -E 'android\.|p4a\.branch' buildozer.spec
+          grep -E 'android\.(api|minapi|ndk|build_tools_version)' buildozer.spec
           yes | buildozer -v android debug
 
       - name: Upload APK
